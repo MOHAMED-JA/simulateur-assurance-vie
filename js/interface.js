@@ -441,7 +441,6 @@
   }
 
   function afficherTranches(sim) {
-    var couleurs = ['#64748b', '#0ea5e9', '#6366f1', '#8b5cf6', '#a855f7', '#d946ef', '#ec4899', '#f43f5e'];
     var totAv = 0, totAp = 0;
     $('tax-brackets-comparison').innerHTML = sim.avant.parTranche.map(function (bd, i) {
       var ad = sim.apres.parTranche[i] || { impot: 0 };
@@ -451,7 +450,7 @@
       var debut = bd.min > 0 ? bd.min + 1 : 0;
       var maxAff = bd.max === Infinity ? '∞' : fmtEntier(bd.max);
       return '<tr' + (actif ? '' : ' class="inactive"') + '><td>' + fmtEntier(debut) + ' – ' + maxAff + '</td>' +
-        '<td><span class="rate" style="background:' + couleurs[i % couleurs.length] + '">' + (bd.taux * 100).toFixed(0) + ' %</span></td>' +
+        '<td><span class="rate">' + (bd.taux * 100).toFixed(0) + ' %</span></td>' +
         '<td>' + fmtAmount(bd.impot) + '</td><td>' + fmtAmount(ad.impot) + '</td>' +
         '<td' + (savings > 0.0005 ? ' class="eco"' : '') + '>' + fmtAmount(savings) + '</td></tr>';
     }).join('');
@@ -925,7 +924,7 @@
   }
 
   /* Agence : coordonnées et logo mémorisés sur cet appareil (localStorage), jamais transmis */
-  var COULEUR_ORIGINE = '#4f46e5';
+  var COULEUR_ORIGINE = '#15335c';
   var CHAMPS_AGENCE = { nom: 'ag-nom', tel: 'ag-tel', email: 'ag-email', adresse: 'ag-adresse' };
   var agence = { nom: '', tel: '', email: '', adresse: '', logo: null, conseiller: '', couleur: '' };
 
@@ -1540,9 +1539,9 @@
     if (ouvrir) { var b = p.querySelector('[aria-checked="true"]'); if (b) b.focus(); }
   }
   brancherSegments('choix-theme', function (v) {
-    var c = pointTheme || (function () { var r = $('theme-toggle').getBoundingClientRect(); return { x: r.left + r.width / 2, y: r.top + r.height / 2 }; })();
+    /* Fondu enchaîné simple entre les thèmes */
     pointTheme = null;
-    transitionVue(function () { appliquerTheme(v, true); }, c);
+    transitionVue(function () { appliquerTheme(v, true); });
   });
   $('theme-toggle').addEventListener('click', function () { ouvrirMenuTheme($('panneau-theme').hidden); });
   document.addEventListener('click', function (e) { if (!$('panneau-theme').hidden && !e.target.closest('.menu-theme')) ouvrirMenuTheme(false); });
@@ -1553,7 +1552,7 @@
   function majMetaTheme() {
     var m = document.querySelector('meta[name="theme-color"]');
     var pal = agence.couleur ? Theme.palette(agence.couleur) : null;
-    if (m) m.setAttribute('content', document.documentElement.getAttribute('data-theme') === 'dark' ? '#0b0a11' : (pal ? pal.principale : COULEUR_ORIGINE));
+    if (m) m.setAttribute('content', document.documentElement.getAttribute('data-theme') === 'dark' ? '#0b1320' : (pal ? pal.principale : COULEUR_ORIGINE));
   }
 
   /* Sélecteur d'année : affiché seulement si plusieurs barèmes sont configurés */
@@ -2322,12 +2321,10 @@
     if (!pal) { if (st) st.parentNode.removeChild(st); majMetaTheme(); return; }
     if (!st) { st = document.createElement('style'); st.id = 'style-agence'; document.head.appendChild(st); }
     var rvb = pal.rvb.join(', ');
-    st.textContent = ':root{--indigo:' + pal.principale + ';--primary:' + pal.principale + ';--violet:' + pal.secondaire +
-      ';--primary-soft:rgba(' + rvb + ',0.1);--ring:rgba(' + rvb + ',0.35);--shadow-glow:0 14px 34px -12px rgba(' + rvb + ',0.55);' +
-      '--grad-main:linear-gradient(135deg,' + pal.principale + ' 0%,' + pal.secondaire + ' 50%,' + pal.tertiaire + ' 100%);' +
-      '--grad-hero:radial-gradient(110% 140% at 0% 0%,' + pal.secondaire + ' 0%,transparent 55%),radial-gradient(100% 140% at 70% 100%,' + pal.tertiaire + ' 0%,transparent 60%),linear-gradient(135deg,' + pal.principale + ',' + pal.secondaire + ');' +
-      '--aurora-1:rgba(' + rvb + ',0.2)}' +
-      ':root[data-theme="dark"]{--primary:' + pal.claire + ';--primary-soft:rgba(' + rvb + ',0.2);--ring:rgba(' + rvb + ',0.5)}';
+    /* Couleur de l'agence : encre principale (aplats, actions, sélection) ; contraste vérifié par Theme.palette */
+    st.textContent = ':root{--primary:' + pal.principale + ';--primary-fill:' + pal.principale + ';--primary-hover:' + pal.principale + ';--violet:' + pal.secondaire +
+      ';--primary-soft:rgba(' + rvb + ',0.08);--ring:rgba(' + rvb + ',0.32)}' +
+      ':root[data-theme="dark"]{--primary:' + pal.claire + ';--primary-fill:' + pal.principale + ';--primary-soft:rgba(' + rvb + ',0.16);--ring:rgba(' + rvb + ',0.5)}';
     majMetaTheme();
   }
   function couleurRapport() {
@@ -3109,15 +3106,15 @@
      =================================================================== */
   function couleursRecu() {
     var pal = agence.couleur ? Theme.palette(agence.couleur) : null;
-    return pal ? [pal.principale, pal.secondaire, pal.tertiaire] : ['#4f46e5', '#7c3aed', '#c026d3'];
+    return pal ? [pal.principale, pal.principale, pal.secondaire] : ['#15335c', '#15335c', '#1d4370'];
   }
   function dessinerRecu(cv) {
     var calc = ui.calc, sim = calc.sim, e = calc.etat;
     var W = cv.width, H = cv.height, x = cv.getContext('2d');
     var rtl = I18n.langue() === 'ar';
     var col = couleursRecu();
-    var POL = rtl ? '"Segoe UI", Tahoma, "Noto Sans Arabic", sans-serif' : 'Inter, system-ui, sans-serif';
-    var DISP = rtl ? POL : '"Plus Jakarta Sans", Inter, system-ui, sans-serif';
+    var POL = rtl ? '"Segoe UI", Tahoma, "Noto Sans Arabic", sans-serif' : '"Public Sans", system-ui, sans-serif';
+    var DISP = POL;
     x.direction = rtl ? 'rtl' : 'ltr';
     /* En arabe, chaque montant est isolé de gauche à droite (marques LRI … PDI) */
     function M(v) { return rtl ? '\u2066' + fmtTND(v) + '\u2069' : fmtTND(v); }
@@ -3134,8 +3131,6 @@
     var g = x.createLinearGradient(0, 0, W, H);
     g.addColorStop(0, col[0]); g.addColorStop(0.55, col[1]); g.addColorStop(1, col[2]);
     x.fillStyle = g; x.fillRect(0, 0, W, H);
-    x.fillStyle = 'rgba(255,255,255,0.08)';
-    for (var px = 30; px < W; px += 36) for (var py = 30; py < H; py += 36) { x.beginPath(); x.arc(px, py, 1.6, 0, Math.PI * 2); x.fill(); }
     /* Ticket avec bords dentelés */
     var L = 96, R = W - 96, T = 120, B = H - 120, dent = 18;
     x.save();
@@ -3158,7 +3153,7 @@
     x.beginPath(); x.moveTo(cx, y - 46); x.lineTo(cx + 16, y - 39); x.lineTo(cx + 16, y - 26); x.quadraticCurveTo(cx + 16, y - 12, cx, y - 6); x.quadraticCurveTo(cx - 16, y - 12, cx - 16, y - 26); x.lineTo(cx - 16, y - 39); x.closePath(); x.stroke();
     x.beginPath(); x.moveTo(cx - 7, y - 26); x.lineTo(cx - 1, y - 20); x.lineTo(cx + 8, y - 31); x.stroke();
     var a = coordonneesAgence();
-    ecrire(t('Reçu fiscal'), gx + 90, y - 34, 40, 800, '#121631', 'start', DISP);
+    ecrire(t('Reçu fiscal'), gx + 90, y - 34, 40, 700, '#121631', 'start', DISP);
     ecrire(a.nom || t('Assurance vie et CEA'), gx + 90, y + 4, 26, 500, '#676d8c');
     ecrire(new Date().toLocaleDateString(I18n.locale(), { day: 'numeric', month: 'short', year: 'numeric' }), dx, y - 34, 26, 600, '#676d8c', 'end');
     function pointilles(yy) {
@@ -3170,8 +3165,8 @@
     y += 78;
     ecrire(t('Mon économie d\'impôt'), gx, y, 30, 600, '#363c5c');
     y += 118;
-    ecrire(rtl ? '\u2066' + fmtAmount(sim.economie) + '\u2069' : fmtAmount(sim.economie), gx, y, 112, 800, col[0], 'start', DISP);
-    x.font = '800 112px ' + DISP;
+    ecrire(rtl ? '\u2066' + fmtAmount(sim.economie) + '\u2069' : fmtAmount(sim.economie), gx, y, 112, 700, '#0a7a52', 'start', DISP);
+    x.font = '700 112px ' + DISP;
     var lg = x.measureText(fmtAmount(sim.economie)).width;
     ecrire(rtl ? t('par an') + ' TND' : 'TND ' + t('par an'), gx + lg + 22, y, 34, 700, '#676d8c');
     y += 56;
@@ -3183,13 +3178,13 @@
       ecrire(lib, gx, y, 24, 600, '#676d8c');
       ecrire(M(val), dx, y, 24, 700, '#121631', 'end');
       y += 16;
-      x.fillStyle = '#eef0fb'; arrondi(gx, y, larg, 18); x.fill();
+      x.fillStyle = '#e9edf1'; arrondi(gx, y, larg, 18); x.fill();
       x.fillStyle = coul; arrondi(rtl ? gx + larg * (1 - part) : gx, y, Math.max(18, larg * part), 18); x.fill();
       y += 56;
     }
     function arrondi(px, py, w, h) { var r = h / 2; x.beginPath(); x.moveTo(px + r, py); x.arcTo(px + w, py, px + w, py + h, r); x.arcTo(px + w, py + h, px, py + h, r); x.arcTo(px, py + h, px, py, r); x.arcTo(px, py, px + w, py, r); x.closePath(); }
     barre(t('Impôt total avant investissement'), sim.impotAvant, 1, '#cbd5e1');
-    barre(t('Impôt total après investissement'), sim.impotApres, sim.impotAvant > 0 ? sim.impotApres / sim.impotAvant : 0, '#10b981');
+    barre(t('Impôt total après investissement'), sim.impotApres, sim.impotAvant > 0 ? sim.impotApres / sim.impotAvant : 0, '#0a7a52');
     pointilles(y - 14);
     y += 40;
     /* Lignes du reçu */
@@ -3212,7 +3207,7 @@
       x.fillStyle = '#121631';
       for (var r = 0; r < n; r++) for (var c = 0; c < n; c++) if (qr.isDark(r, c)) x.fillRect(qx + c * cote, qy + r * cote, cote + 0.4, cote + 0.4);
     }
-    ecrire(t('Faites votre simulation'), gx + taille + 32, qy + 50, 30, 800, '#121631', 'start', DISP);
+    ecrire(t('Faites votre simulation'), gx + taille + 32, qy + 50, 30, 700, '#121631', 'start', DISP);
     ecrire(location.host || 'simulateur', gx + taille + 32, qy + 92, 24, 600, col[0]);
     ecrire(t('Simulation indicative, non contractuelle'), gx + taille + 32, qy + 132, 21, 500, '#676d8c');
     ecrire(t('Simulateur Assurance Vie & CEA'), W / 2, H - 52, 26, 700, 'rgba(255,255,255,0.92)', 'center', DISP);

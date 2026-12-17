@@ -8,7 +8,7 @@
 <title>Simulateur Assurance Vie et Compte Épargne en Actions (CEA)</title>
 <meta name="description" content="Simulateur gratuit d'économie d'impôt (IRPP, Tunisie) avec l'assurance vie et le Compte Épargne en Actions (CEA) : montant optimal, projection du capital, rachat anticipé, rapport PDF. Installable, fonctionne hors ligne.">
 <meta name="author" content="Mohamed Aziz Jaouadi">
-<meta name="theme-color" content="#0b0a11">
+<meta name="theme-color" content="#15335c">
 <link rel="canonical" href="https://mohamed-ja.github.io/simulateur-assurance-vie/">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="fr_FR">
@@ -49,7 +49,7 @@
     document.dispatchEvent(new Event('installation-possible'));
   });
 </script>
-<link rel="preload" href="assets/fonts/Inter-1.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/PublicSans-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/fonts.css">
 <link rel="stylesheet" href="assets/styles.css">
 <link rel="stylesheet" href="assets/espace-bande.css">
@@ -207,9 +207,9 @@
   <section class="hero" aria-labelledby="titre-app">
     <div class="hero-in">
       <div>
-        <span class="hero-badge"><svg class="ico ico-sm"><use href="#i-scale"/></svg><span id="badge-bareme">Barème en vigueur</span></span>
         <h1 id="titre-app">Simulateur Assurance Vie et Compte Épargne en Actions (CEA)</h1>
         <p class="lead">Calculez et optimisez votre impôt en quelques clics : économie réalisée, montant optimal à investir et détail tranche par tranche, mis à jour en temps réel.</p>
+        <span class="hero-badge"><svg class="ico ico-sm"><use href="#i-scale"/></svg><span id="badge-bareme">Barème en vigueur</span></span>
       </div>
       <div class="hero-actions">
         <button type="button" class="btn-guide" id="guide-hero"><svg class="ico"><use href="#i-guide"/></svg>Simulation guidée</button>
@@ -282,7 +282,7 @@
             <div class="field">
               <div class="field-top"><label for="ag-couleur">Couleur de l'agence</label><span class="hint">Interface et PDF</span></div>
               <div class="logo-ligne">
-                <input id="ag-couleur" class="couleur" type="color" value="#4f46e5" name="ag-couleur">
+                <input id="ag-couleur" class="couleur" type="color" value="#15335c" name="ag-couleur">
                 <button type="button" class="btn btn-ghost btn-sm" id="ag-couleur-raz">Couleurs d'origine</button>
               </div>
             </div>
@@ -450,12 +450,11 @@
       <p class="sr-only" id="resume-vocal" aria-live="polite"></p>
       <div class="empty" id="vide">
         <div>
-          <svg class="empty-art" viewBox="0 0 140 140" aria-hidden="true">
-            <defs><linearGradient id="g-vide" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4f46e5"/><stop offset=".55" stop-color="#c026d3"/><stop offset="1" stop-color="#14b8a6"/></linearGradient></defs>
-            <circle cx="70" cy="70" r="62" fill="url(#g-vide)" opacity=".12"/>
-            <path d="M70 26s32 14 32 40c0 26-32 46-32 46S38 92 38 66c0-26 32-40 32-40z" fill="none" stroke="url(#g-vide)" stroke-width="8" stroke-linejoin="round"/>
-            <path d="m56 70 10 10 19-20" fill="none" stroke="url(#g-vide)" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
-          </svg>
+          <div class="empty-apercu" aria-hidden="true">
+            <span><i></i><b></b></span>
+            <span><i></i><b></b></span>
+            <span class="eco"><i></i><b></b></span>
+          </div>
           <h3>Vos résultats apparaîtront ici</h3>
           <p>Saisissez votre revenu brut annuel imposable : l'impôt, l'économie réalisée et le montant optimal à investir s'affichent aussitôt.</p>
           <button type="button" class="btn btn-primaire" id="guide-vide"><svg class="ico"><use href="#i-guide"/></svg>Démarrer en 3 étapes</button>
@@ -463,6 +462,28 @@
       </div>
 
       <div class="results" id="resultats" hidden>
+        <div class="kpis">
+          <div class="kpi k-green">
+            <div class="kpi-label"><span class="pastille"><svg class="ico ico-sm"><use href="#i-piggy"/></svg></span>Économie d'impôt</div>
+            <div class="kpi-value" id="tax-saved"></div>
+            <div class="kpi-sub">soit <b class="num" id="tax-saved-monthly"></b> par mois</div>
+            <div class="kpi-sub kpi-repartition" id="repartition-economie" hidden></div>
+          </div>
+          <div class="kpi k-violet">
+            <div class="kpi-row">
+              <div>
+                <div class="kpi-label"><span class="pastille"><svg class="ico ico-sm"><use href="#i-percent"/></svg></span>Taux de réduction d'impôt</div>
+                <div class="kpi-value" id="tax-reduction-rate"></div>
+                <div class="kpi-sub">55 % au maximum</div>
+              </div>
+              <div class="gauge" aria-hidden="true">
+                <svg viewBox="0 0 100 100"><circle class="g-bg" cx="50" cy="50" r="42"/><circle class="g-fg" id="gauge-fg" cx="50" cy="50" r="42" stroke-dasharray="263.894" stroke-dashoffset="263.894"/></svg>
+                <span class="g-txt" id="gauge-txt"></span>
+              </div>
+            </div>
+          </div>
+        </div>
+
         <div class="barre-rapport">
           <button type="button" class="btn btn-primaire js-pdf"><svg class="ico"><use href="#i-download"/></svg>Télécharger le rapport PDF</button>
           <button type="button" class="btn btn-ghost" id="partager"><svg class="ico"><use href="#i-share"/></svg>Partager la simulation</button>
@@ -497,28 +518,6 @@
             </div>
           </div>
         </div>
-        <div class="kpis">
-          <div class="kpi k-green">
-            <div class="kpi-label"><span class="pastille"><svg class="ico ico-sm"><use href="#i-piggy"/></svg></span>Économie d'impôt</div>
-            <div class="kpi-value" id="tax-saved"></div>
-            <div class="kpi-sub">soit <b class="num" id="tax-saved-monthly"></b> par mois</div>
-            <div class="kpi-sub kpi-repartition" id="repartition-economie" hidden></div>
-          </div>
-          <div class="kpi k-violet">
-            <div class="kpi-row">
-              <div>
-                <div class="kpi-label"><span class="pastille"><svg class="ico ico-sm"><use href="#i-percent"/></svg></span>Taux de réduction d'impôt</div>
-                <div class="kpi-value" id="tax-reduction-rate"></div>
-                <div class="kpi-sub">55 % au maximum</div>
-              </div>
-              <div class="gauge" aria-hidden="true">
-                <svg viewBox="0 0 100 100"><circle class="g-bg" cx="50" cy="50" r="42"/><circle class="g-fg" id="gauge-fg" cx="50" cy="50" r="42" stroke-dasharray="263.894" stroke-dashoffset="263.894"/></svg>
-                <span class="g-txt" id="gauge-txt"></span>
-              </div>
-            </div>
-          </div>
-        </div>
-
         <section class="card" aria-labelledby="t-impot">
           <div class="card-head">
             <span class="card-ico warm"><svg class="ico"><use href="#i-receipt"/></svg></span>
@@ -529,12 +528,12 @@
             <div class="bar-line"><span>Après</span><div class="bar-trk"><span class="bar-fill apres" id="bar-apres"></span><span class="bar-floor" id="bar-floor"></span></div></div>
           </div>
           <div class="tax-rows">
-            <div class="tax-row"><span class="l"><i style="background:linear-gradient(90deg,#f43f5e,#f97316)"></i>Impôt total avant investissement</span><span class="v" id="tax-before"></span></div>
-            <div class="tax-row"><span class="l"><i style="background:linear-gradient(90deg,#4f46e5,#c026d3)"></i>Impôt total après investissement</span><span class="v" id="tax-after"></span></div>
+            <div class="tax-row"><span class="l"><i style="background:var(--border-strong)"></i>Impôt total avant investissement</span><span class="v" id="tax-before"></span></div>
+            <div class="tax-row"><span class="l"><i style="background:var(--primary-fill)"></i>Impôt total après investissement</span><span class="v" id="tax-after"></span></div>
             <div class="tax-row"><span class="l"><i style="background:var(--text)"></i>Minimum d'impôt (45 %)</span><span class="v" id="min-tax"></span></div>
-            <div class="tax-row"><span class="l"><i style="background:#4f46e5"></i>Économie due à l'assurance vie</span><span class="v" id="eco-av"></span></div>
-            <div class="tax-row"><span class="l"><i style="background:#f97316"></i>Économie due au CEA (40 % de l'impôt au plus)</span><span class="v" id="eco-cea"></span></div>
-            <div class="tax-row fort"><span class="l"><i style="background:linear-gradient(90deg,#059669,#14b8a6)"></i>Montant optimal en assurance vie</span><span class="v" id="optimal-investment"></span></div>
+            <div class="tax-row"><span class="l"><i style="background:var(--primary)"></i>Économie due à l'assurance vie</span><span class="v" id="eco-av"></span></div>
+            <div class="tax-row"><span class="l"><i style="background:var(--ochre)"></i>Économie due au CEA (40 % de l'impôt au plus)</span><span class="v" id="eco-cea"></span></div>
+            <div class="tax-row fort"><span class="l"><i style="background:var(--good)"></i>Montant optimal en assurance vie</span><span class="v" id="optimal-investment"></span></div>
           </div>
         </section>
 

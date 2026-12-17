@@ -9,8 +9,8 @@
   "display_override": ["window-controls-overlay", "standalone"],
   "orientation": "any",
   "categories": ["finance", "productivity"],
-  "background_color": "#0b0a11",
-  "theme_color": "#4f46e5",
+  "background_color": "#15335c",
+  "theme_color": "#15335c",
   "icons": [
     { "src": "assets/favicon.svg", "sizes": "any", "type": "image/svg+xml" },
     { "src": "assets/icon-192.png", "sizes": "192x192", "type": "image/png" },

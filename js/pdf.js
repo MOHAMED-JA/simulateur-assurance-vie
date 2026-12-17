@@ -5,10 +5,11 @@
   'use strict';
 
   var W = 210, H = 297, M = 14, BAS = H - 18;
+  /* Charte « banque privée » : encre bleu nuit en aplat, vert sapin pour l'argent économisé, ocre pour le CEA */
   var BASE = {
-    encre: [18, 22, 49], texte: [54, 60, 92], gris: [103, 109, 140], trait: [225, 229, 240], fond: [244, 246, 251],
-    indigo: [79, 70, 229], violet: [124, 58, 237], fuchsia: [192, 38, 211], vert: [5, 150, 105], vertClair: [236, 253, 245],
-    orange: [234, 88, 12], rouge: [225, 29, 72], ambre: [245, 158, 11], ambreClair: [255, 247, 230], sarcelle: [20, 184, 166]
+    encre: [14, 27, 44], texte: [52, 66, 85], gris: [91, 104, 120], trait: [220, 226, 232], fond: [245, 247, 249],
+    indigo: [21, 51, 92], violet: [21, 51, 92], fuchsia: [21, 51, 92], vert: [10, 122, 82], vertClair: [232, 244, 239],
+    orange: [160, 103, 15], rouge: [180, 35, 24], ambre: [160, 103, 15], ambreClair: [248, 240, 226], sarcelle: [43, 122, 140]
   };
 
   /* Caractères absents de l'encodage des polices standard */
@@ -22,7 +23,7 @@
   function paletteRapport(c) {
     var p = {};
     Object.keys(BASE).forEach(function (k) { p[k] = BASE[k]; });
-    if (c && c.principale) { p.indigo = c.principale; p.violet = c.secondaire || c.principale; p.fuchsia = c.tertiaire || p.violet; }
+    if (c && c.principale) { p.indigo = c.principale; p.violet = c.principale; p.fuchsia = c.principale; }
     return p;
   }
 

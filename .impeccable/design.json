@@ -1,0 +1,194 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-17T01:27:22.571261Z",
+  "title": "Design System: Simulateur Assurance Vie et CEA",
+  "extensions": {
+    "colorMeta": {
+      "ink-navy": {
+        "role": "primary",
+        "displayName": "Bleu nuit",
+        "tonalRamp": [
+          "#0a1a30",
+          "#0f284a",
+          "#15335c",
+          "#2f5c99",
+          "#5c84bd",
+          "#9dbbe6",
+          "#cddcf1",
+          "#eef3fa"
+        ]
+      },
+      "savings-green": {
+        "role": "secondary",
+        "displayName": "Vert sapin",
+        "tonalRamp": [
+          "#053d29",
+          "#075c3e",
+          "#0a7a52",
+          "#2f9a73",
+          "#4cc69a",
+          "#8ddcbd",
+          "#c4eedd",
+          "#eaf8f3"
+        ]
+      },
+      "cea-ochre": {
+        "role": "tertiary",
+        "displayName": "Ocre",
+        "tonalRamp": [
+          "#4f3307",
+          "#78500c",
+          "#a0670f",
+          "#c2852a",
+          "#d9a74a",
+          "#e8c584",
+          "#f3e0bd",
+          "#faf3e6"
+        ]
+      },
+      "desk-grey": {
+        "role": "neutral",
+        "displayName": "Bureau"
+      },
+      "sheet-white": {
+        "role": "neutral",
+        "displayName": "Feuille"
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "Page title in the letterhead."
+      },
+      "figure": {
+        "displayName": "Figure",
+        "purpose": "Statement figures, tabular."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Uppercase labels on figures, groups, table heads."
+      }
+    },
+    "shadows": [
+      {
+        "name": "sheet",
+        "value": "0 1px 2px rgba(14,27,44,0.06)",
+        "purpose": "Cards and sheets."
+      },
+      {
+        "name": "pop",
+        "value": "0 6px 14px -6px rgba(14,27,44,0.3)",
+        "purpose": "Menus, tooltips, toasts, palette."
+      }
+    ],
+    "motion": [
+      {
+        "name": "ease",
+        "value": "cubic-bezier(0.22, 1, 0.36, 1)",
+        "purpose": "State transitions, 140-220ms."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "phone",
+        "value": "640px"
+      },
+      {
+        "name": "single-column",
+        "value": "1080px"
+      },
+      {
+        "name": "sidebar",
+        "value": "1280px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Main actions.",
+      "html": "<button class=\"ds-btn-primary\">Télécharger le rapport PDF</button>",
+      "css": ".ds-btn-primary{background:#15335c;color:#fff;height:44px;padding:0 16px;border:0;border-radius:8px;font:600 14px 'Public Sans',system-ui,sans-serif;transition:background .14s}.ds-btn-primary:hover{background:#0f284a}.ds-btn-primary:focus-visible{outline:2px solid #15335c;outline-offset:2px}.ds-btn-primary:active{transform:translateY(1px)}"
+    },
+    {
+      "name": "Secondary Button",
+      "kind": "button",
+      "refersTo": "button-secondary",
+      "description": "Secondary actions.",
+      "html": "<button class=\"ds-btn-secondary\">Partager la simulation</button>",
+      "css": ".ds-btn-secondary{background:#fff;color:#0e1b2c;height:44px;padding:0 16px;border:1px solid #c3ccd6;border-radius:8px;font:600 14px 'Public Sans',system-ui,sans-serif}.ds-btn-secondary:hover{background:#f5f7f9;border-color:#344255}"
+    },
+    {
+      "name": "Amount Field",
+      "kind": "input",
+      "refersTo": "input-field",
+      "description": "Amount entry with unit.",
+      "html": "<label class=\"ds-field\"><input value=\"60 000\"><span>TND</span></label>",
+      "css": ".ds-field{display:flex;align-items:center;height:48px;border:1px solid #c3ccd6;border-radius:8px;background:#fff}.ds-field input{flex:1;border:0;outline:0;padding:0 12px;font:600 16px 'Public Sans',system-ui,sans-serif;font-variant-numeric:tabular-nums;background:transparent}.ds-field span{padding:0 14px;font:700 13px 'Public Sans',sans-serif;color:#5b6878}.ds-field:focus-within{border-color:#15335c;box-shadow:0 0 0 3px rgba(21,51,92,.3)}"
+    },
+    {
+      "name": "Statement Figure",
+      "kind": "custom",
+      "refersTo": "card-sheet",
+      "description": "Results statement: saving first.",
+      "html": "<div class=\"ds-stat\"><span>Économie d'impôt</span><b>2 736,000<small>TND</small></b><p>soit 228,000 TND par mois</p></div>",
+      "css": ".ds-stat{background:#fff;border:1px solid #dce2e8;border-radius:10px;padding:20px 22px;font-family:'Public Sans',sans-serif}.ds-stat span{font:700 12px 'Public Sans',sans-serif;letter-spacing:.05em;text-transform:uppercase;color:#5b6878}.ds-stat b{display:block;margin-top:10px;font-size:36px;font-weight:700;color:#0a7a52;font-variant-numeric:tabular-nums}.ds-stat small{font-size:.42em;color:#5b6878;margin-left:5px}.ds-stat p{margin:6px 0 0;font-size:13px;color:#344255}"
+    },
+    {
+      "name": "Letterhead",
+      "kind": "custom",
+      "refersTo": "letterhead",
+      "description": "Navy band opening the page.",
+      "html": "<header class=\"ds-letterhead\"><h1>Simulateur Assurance Vie et CEA</h1><p>Calculez et optimisez votre impôt.</p></header>",
+      "css": ".ds-letterhead{background:#15335c;color:#fff;border-radius:10px;padding:26px 30px;font-family:'Public Sans',sans-serif}.ds-letterhead h1{margin:0;font-size:30px;font-weight:700;letter-spacing:-.015em}.ds-letterhead p{margin:10px 0 0;color:rgba(255,255,255,.84)}"
+    },
+    {
+      "name": "Segmented Control",
+      "kind": "chip",
+      "description": "Two to four exclusive options.",
+      "html": "<div class=\"ds-seg\"><button aria-checked=\"true\">Mensuel</button><button>Annuel</button></div>",
+      "css": ".ds-seg{display:flex;gap:3px;padding:3px;background:#f5f7f9;border:1px solid #dce2e8;border-radius:8px}.ds-seg button{flex:1;height:38px;border:0;border-radius:6px;background:transparent;color:#5b6878;font:600 13.5px 'Public Sans',sans-serif}.ds-seg button[aria-checked=true]{background:#15335c;color:#fff}"
+    }
+  ],
+  "narrative": {
+    "northStar": "Le relevé de banque privée",
+    "overview": "The simulator reads like a private-bank statement handed across an agency desk: white sheets on a cool grey desk, hairline rules, and figures set in tabular numerals that are read before anything else. One ink, bleu nuit, signs the brand and every action. Vert sapin is reserved for money the client keeps. Nothing glows, floats or moves unless it explains a change of state.",
+    "keyCharacteristics": [
+      "Flat white sheets, 1px rules, 8-10px corners, almost no shadow.",
+      "A single navy ink for brand, primary actions and selection.",
+      "Green only for savings and gains, ochre for the CEA and cautions, red for losses.",
+      "Public Sans everywhere, tabular figures, uppercase 12px labels on statement figures.",
+      "A navy letterhead band opens the page; the saving is the first line of the results."
+    ],
+    "rules": [
+      {
+        "name": "The Green Is Money Rule",
+        "body": "Green appears only on amounts the client saves or gains; it is never decorative.",
+        "section": "colors"
+      },
+      {
+        "name": "The One Ink Rule",
+        "body": "Navy is the only brand colour in the interface; there are no gradients between colours anywhere in the app.",
+        "section": "colors"
+      },
+      {
+        "name": "The Tabular Figures Rule",
+        "body": "Every amount is set in tabular numerals and right-aligned in tables so columns read like a ledger.",
+        "section": "typography"
+      }
+    ],
+    "dos": [
+      "Do lead every result with the figure, in tabular numerals.",
+      "Do use navy for actions and selection, green only for money saved.",
+      "Do separate with 1px rules and tints before reaching for a shadow."
+    ],
+    "donts": [
+      "Don't use gradients, glass, blur, glows or animated backgrounds.",
+      "Don't put a coloured stripe on the side of a card, list item or callout.",
+      "Don't add a kicker or eyebrow label above a heading.",
+      "Don't animate anything that does not explain a change of state."
+    ]
+  }
+}
