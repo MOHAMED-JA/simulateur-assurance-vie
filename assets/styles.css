@@ -1045,7 +1045,12 @@ input.couleur { width: 54px; height: 40px; padding: 3px; border: 1px solid var(-
   .rb-recherche input::placeholder { color: rgba(255, 255, 255, 0.6); }
   .rb-recherche:focus-within { border-color: rgba(255, 255, 255, 0.55); box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.14); }
   .rb-touche { color: rgba(255, 255, 255, 0.7); background: rgba(255, 255, 255, 0.08); border-color: rgba(255, 255, 255, 0.16); }
-  .rb-liste { padding-inline-end: 0; scrollbar-width: none; }
+  .rb-liste {
+    padding-inline-end: 0; scrollbar-width: none;
+    /* Fondu en haut et en bas : le contenu qui défile s'efface au lieu d'être coupé net */
+    -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 18px, #000 calc(100% - 18px), transparent 100%);
+    mask-image: linear-gradient(to bottom, transparent 0, #000 18px, #000 calc(100% - 18px), transparent 100%);
+  }
   .rb-liste::-webkit-scrollbar { display: none; }
   .rb-groupe { color: rgba(255, 255, 255, 0.5); }
   .rb-item { width: calc(100% - var(--rb-pad)); color: rgba(255, 255, 255, 0.8); }

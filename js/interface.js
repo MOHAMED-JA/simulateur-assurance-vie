@@ -2561,7 +2561,13 @@
     var c = $('rb-curseur');
     if (!c) return;
     var it = nav.actif;
-    if (!it || it.btn.hidden) { c.classList.remove('visible'); return; }
+    var l = $('rb-liste');
+    if (!it || it.btn.hidden) {
+      c.classList.remove('visible');
+      /* Haut de page : la liste revient au début (sans voler le défilement à qui la parcourt) */
+      if (!it && l.scrollTop > 0 && !l.contains(document.activeElement) && !l.matches(':hover')) l.scrollTo({ top: 0, behavior: mouvementReduit.matches ? 'auto' : 'smooth' });
+      return;
+    }
     var y = it.btn.offsetTop;
     /* Léger étirement quand l'onglet glisse d'une rubrique à l'autre */
     if (c.classList.contains('visible') && nav.yCurseur !== undefined && nav.yCurseur !== y) {
@@ -2572,8 +2578,9 @@
     c.style.height = it.btn.offsetHeight + 'px';
     c.classList.add('visible');
     /* Garde la rubrique active visible dans la liste */
-    var l = $('rb-liste'), b = it.btn;
-    if (b.offsetTop < l.scrollTop || b.offsetTop + b.offsetHeight > l.scrollTop + l.clientHeight) {
+    var b = it.btn;
+    /* 40 px de marge : le titre de groupe au-dessus de la rubrique reste lisible */
+    if (b.offsetTop - 40 < l.scrollTop || b.offsetTop + b.offsetHeight > l.scrollTop + l.clientHeight) {
       l.scrollTo({ top: b.offsetTop - l.clientHeight / 2, behavior: mouvementReduit.matches ? 'auto' : 'smooth' });
     }
   }
