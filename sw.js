@@ -1,8 +1,10 @@
 /* Mode hors ligne : les fichiers de l'application sont gardés en cache.
    Stratégie « réseau d'abord » : en ligne, l'utilisateur reçoit toujours la dernière version publiée ;
    hors ligne (en agence sans réseau), la dernière version consultée est servie depuis le cache.
-   Changer VERSION à chaque publication qui modifie la liste des fichiers. */
-var VERSION = 'simulateur-av-v22';
+   Changer VERSION à chaque publication, et le même numéro dans les « ?v= » de index.html
+   (vérifié par tests/version.test.js) : une page récente ne peut ainsi jamais charger
+   une ancienne feuille de style gardée par le cache HTTP du navigateur. */
+var VERSION = 'simulateur-av-v23';
 var REGLAGES = 'simulateur-reglages'; /* réglages des rappels : jamais effacés à la mise à jour */
 try { importScripts('js/rappels.js'); } catch (e) {}
 var FICHIERS = [
@@ -29,7 +31,8 @@ self.addEventListener('fetch', function (e) {
   var req = e.request;
   if (req.method !== 'GET' || new URL(req.url).origin !== self.location.origin) return;
   e.respondWith(
-    fetch(req).then(function (rep) {
+    /* no-cache : le navigateur revalide auprès du serveur au lieu de resservir sa copie HTTP */
+    fetch(req, { cache: 'no-cache' }).then(function (rep) {
       if (rep && rep.ok) {
         var copie = rep.clone();
         caches.open(VERSION).then(function (c) { c.put(req, copie); });
