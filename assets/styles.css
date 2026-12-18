@@ -1021,7 +1021,7 @@ input.couleur { width: 54px; height: 40px; padding: 3px; border: 1px solid var(-
   :root { --nav-w: 264px; }
   :root.nav-reduite { --nav-w: 92px; }
   .page { max-width: min(1320px, calc(100vw - var(--nav-w))); margin-inline-start: max(var(--nav-w), calc((100vw - 1320px) / 2)); margin-inline-end: auto; }
-  .rubriques { position: fixed; top: calc(var(--topbar-h, 66px) + 16px); bottom: 16px; inset-inline-start: 16px; width: calc(var(--nav-w) - 20px); }
+  .rubriques { position: fixed; top: calc(var(--nav-top, var(--topbar-h, 66px)) + 16px); bottom: 16px; inset-inline-start: 16px; width: calc(var(--nav-w) - 20px); }
   .rb-pilule, .rb-voile { display: none !important; }
   .topbar-in { max-width: none; padding-inline: 26px 24px; }
   .nav-reduite .rb-recherche, .nav-reduite .rb-groupe, .nav-reduite .rb-txt, .nav-reduite #rb-haut span, .nav-reduite .rb-aucune { display: none; }

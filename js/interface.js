@@ -2650,12 +2650,17 @@
   else if (navLarge.addListener) navLarge.addListener(surChangementLargeur);
 
   /* Hauteur de la barre supérieure (position de la barre latérale et ancrage des rubriques) */
-  function majHauteurBarre() { document.documentElement.style.setProperty('--topbar-h', hauteurBarre() + 'px'); }
+  function majHauteurBarre() { document.documentElement.style.setProperty('--topbar-h', hauteurBarre() + 'px'); majBasBarre(); }
+  /* Bas réel de la barre (la bande Orbite la décale vers le bas en haut de page) */
+  function majBasBarre() {
+    var bas = Math.max(0, Math.round(document.querySelector('.topbar').getBoundingClientRect().bottom));
+    if (bas !== nav.basBarre) { nav.basBarre = bas; document.documentElement.style.setProperty('--nav-top', bas + 'px'); }
+  }
   if (window.ResizeObserver) new ResizeObserver(majHauteurBarre).observe(document.querySelector('.topbar'));
   window.addEventListener('resize', function () { majHauteurBarre(); placerCurseur(); });
   window.addEventListener('scroll', function () {
     if (nav.rafSpy) return;
-    nav.rafSpy = requestAnimationFrame(function () { nav.rafSpy = 0; suivreRubrique(); });
+    nav.rafSpy = requestAnimationFrame(function () { nav.rafSpy = 0; majBasBarre(); suivreRubrique(); });
   }, { passive: true });
 
   /* Rubriques affichées ou masquées (résultats, mode simple, cartes conditionnelles) */
