@@ -68,6 +68,49 @@
     return String(s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; });
   }
 
+  /* Première apparition des résultats : entrée échelonnée, révélation au défilement */
+  var observateurRevele = null;
+  function faireGrandir(bloc) {
+    var barres = bloc.querySelectorAll('.bar-fill, .cmp-fill');
+    if (!barres.length) return;
+    var largeurs = Array.prototype.map.call(barres, function (b) { var l = b.style.width; b.style.transition = 'none'; b.style.width = '0'; return l; });
+    void bloc.offsetWidth;
+    Array.prototype.forEach.call(barres, function (b, i) { b.style.transition = ''; b.style.width = largeurs[i]; });
+  }
+  function entreeResultats() {
+    var res = $('resultats');
+    if (res.hidden || mouvementReduit.matches || document.hidden) return;
+    if (observateurRevele) observateurRevele.disconnect();
+    var blocs = Array.prototype.filter.call(res.children, function (b) { return !b.hidden && b.offsetHeight; });
+    var rang = 0;
+    if (window.IntersectionObserver) {
+      observateurRevele = new IntersectionObserver(function (entrees) {
+        entrees.forEach(function (e) {
+          if (!e.isIntersecting) return;
+          var b = e.target;
+          observateurRevele.unobserve(b);
+          b.classList.add('revelee');
+          b.classList.remove('a-reveler');
+          faireGrandir(b);
+          setTimeout(function () { b.classList.remove('revelee'); }, 700);
+        });
+      }, { rootMargin: '0px 0px -8% 0px' });
+    }
+    blocs.forEach(function (b) {
+      b.classList.remove('entree', 'a-reveler', 'revelee');
+      if (b.getBoundingClientRect().top < innerHeight || !observateurRevele) {
+        b.style.setProperty('--i', rang++);
+        void b.offsetWidth;
+        b.classList.add('entree');
+        faireGrandir(b);
+        setTimeout(function () { b.classList.remove('entree'); }, 700 + rang * 70);
+      } else {
+        b.classList.add('a-reveler');
+        observateurRevele.observe(b);
+      }
+    });
+  }
+
   function animer(el, vers, rendu) {
     var de = parseFloat(el.dataset.val);
     el.dataset.val = vers;
@@ -357,7 +400,11 @@
       return;
     }
 
-    if (etaitCache) ['tax-saved', 'tax-reduction-rate'].forEach(function (id) { delete $(id).dataset.val; });
+    if (etaitCache) {
+      /* Les montants clés partent de zéro à la première apparition */
+      ['tax-saved', 'tax-reduction-rate'].forEach(function (id) { $(id).dataset.val = '0'; });
+      requestAnimationFrame(entreeResultats);
+    }
 
     afficherIndicateurs(sim);
     afficherDeductions(sim, etat);
@@ -1282,8 +1329,8 @@
     clearTimeout(attente);
     attente = setTimeout(function () {
       attente = null;
-      /* Première apparition des résultats : transition de vue */
-      if ($('resultats').hidden && lire('revenue').v > 0) transitionVue(calculateAndDisplay); else calculateAndDisplay();
+      /* La première apparition des résultats est animée par entreeResultats */
+      calculateAndDisplay();
     }, 60);
   }
   /* Applique un recalcul encore en attente (clic juste après une saisie) */

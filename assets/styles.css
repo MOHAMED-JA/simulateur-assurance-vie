@@ -336,7 +336,14 @@ a { color: inherit; }
 .empty-apercu .eco b { width: 36%; height: 14px; background: var(--good); opacity: 1; }
 .empty h3 { font-size: 19px; }
 .empty p { margin-top: 6px; color: var(--muted); max-width: 44ch; }
-.results { display: grid; gap: 18px; animation: entrer 380ms var(--ease) both; }
+.results { display: grid; gap: 18px; }
+/* Arrivée des résultats : chaque bloc passe du flou au net, l'un après l'autre ;
+   les cartes plus bas se révèlent quand elles entrent à l'écran */
+@keyframes carte-entree { from { opacity: 0; filter: blur(6px); translate: 0 14px; } to { opacity: 1; filter: none; translate: none; } }
+.results > .entree { animation: carte-entree 640ms var(--ease) both; animation-delay: calc(var(--i, 0) * 70ms); }
+.results > .a-reveler { opacity: 0; filter: blur(6px); translate: 0 18px; }
+.results > .revelee { transition: opacity 600ms var(--ease), filter 600ms var(--ease), translate 600ms var(--ease); }
+@media print { .results > .a-reveler { opacity: 1 !important; filter: none !important; translate: none !important; } }
 
 .kpis { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-lg); box-shadow: var(--shadow); overflow: hidden; }
 .kpi { position: relative; padding: 20px 22px; color: var(--text); min-width: 0; }
