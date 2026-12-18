@@ -2515,7 +2515,13 @@
     if (!c) return;
     var it = nav.actif;
     if (!it || it.btn.hidden) { c.classList.remove('visible'); return; }
-    c.style.transform = 'translateY(' + it.btn.offsetTop + 'px)';
+    var y = it.btn.offsetTop;
+    /* Léger étirement quand l'onglet glisse d'une rubrique à l'autre */
+    if (c.classList.contains('visible') && nav.yCurseur !== undefined && nav.yCurseur !== y) {
+      c.classList.remove('etire'); void c.offsetWidth; c.classList.add('etire');
+    }
+    nav.yCurseur = y;
+    c.style.transform = 'translateY(' + y + 'px)';
     c.style.height = it.btn.offsetHeight + 'px';
     c.classList.add('visible');
     /* Garde la rubrique active visible dans la liste */
@@ -2598,12 +2604,19 @@
     document.documentElement.classList.toggle('nav-reduite', reduite);
     $('rb-reduire').setAttribute('aria-pressed', String(reduite));
     var lib = reduite ? t('Déplier le menu') : t('Réduire le menu');
-    $('rb-reduire').title = lib;
+    $('rb-reduire').title = lib + ' (Ctrl B)';
     $('rb-reduire').setAttribute('aria-label', lib);
     try { localStorage.setItem('navReduite', reduite ? '1' : '0'); } catch (e) {}
-    setTimeout(placerCurseur, 280);
+    setTimeout(placerCurseur, 440);
   }
   $('rb-reduire').addEventListener('click', function () { reduireNav(!document.documentElement.classList.contains('nav-reduite')); });
+  /* Ctrl B (⌘ B sur Mac) : réduit ou déplie la barre latérale */
+  document.addEventListener('keydown', function (e) {
+    if ((e.key !== 'b' && e.key !== 'B') || !(e.ctrlKey || e.metaKey) || e.altKey || e.shiftKey || !navLarge.matches) return;
+    if (e.target.closest('input, textarea, [contenteditable="true"]') || document.querySelector('dialog[open]')) return;
+    e.preventDefault();
+    reduireNav(!document.documentElement.classList.contains('nav-reduite'));
+  });
   $('rb-haut').addEventListener('click', function () {
     fermerFeuille();
     window.scrollTo({ top: 0, behavior: mouvementReduit.matches ? 'auto' : 'smooth' });

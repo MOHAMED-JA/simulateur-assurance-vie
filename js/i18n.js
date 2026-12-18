@@ -739,6 +739,7 @@
     'Haut de page': ['Back to top', 'أعلى الصفحة'],
     'Fermer les rubriques': ['Close sections', 'إغلاق الأقسام'],
     'Réduire le menu': ['Collapse menu', 'طيّ القائمة'],
+    'Réduire le menu (Ctrl B)': ['Collapse menu (Ctrl B)', 'طيّ القائمة (Ctrl B)'],
     'Déplier le menu': ['Expand menu', 'توسيع القائمة'],
     'Résultats': ['Results', 'النتائج'],
     'Projection': ['Projection', 'الإسقاط'],
